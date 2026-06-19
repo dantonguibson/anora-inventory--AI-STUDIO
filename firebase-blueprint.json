@@ -1,0 +1,182 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User account for managing access permissions",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "name": { "type": "string" },
+        "role": { "type": "string", "enum": ["Admin", "Analista TI", "Consulta"] },
+        "status": { "type": "string", "enum": ["Ativo", "Inativo"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "name", "role", "status"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Stock product / item registry",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "code": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "sector": { "type": "string", "enum": ["TI", "Atendimento", "Limpeza"] },
+        "quantity": { "type": "number" },
+        "minStock": { "type": "number" },
+        "supplier": { "type": "string" },
+        "location": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "notes": { "type": "string" }
+      },
+      "required": ["id", "code", "name", "category", "sector", "quantity", "minStock"]
+    },
+    "StockMovement": {
+      "title": "StockMovement",
+      "description": "History of stock entries, exits and adjustments",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "type": { "type": "string", "enum": ["entrada", "saída", "ajuste"] },
+        "quantity": { "type": "number" },
+        "date": { "type": "string", "format": "date-time" },
+        "notes": { "type": "string" },
+        "userName": { "type": "string" },
+        "userEmail": { "type": "string" }
+      },
+      "required": ["id", "productId", "productName", "type", "quantity", "date"]
+    },
+    "Asset": {
+      "title": "Asset",
+      "description": "Physical serialized equipment/property with deep tracking",
+      "type": "object",
+      "properties": {
+        "assetNumber": { "type": "string" },
+        "serialNumber": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string", "enum": ["Notebook", "Monitor", "Mouse", "Teclado", "Headset", "Celular", "Impressora", "Nobreak", "Outros"] },
+        "brand": { "type": "string" },
+        "model": { "type": "string" },
+        "acquisitionDate": { "type": "string", "format": "date" },
+        "acquisitionValue": { "type": "number" },
+        "invoiceUrl": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "status": { "type": "string", "enum": ["Em estoque", "Em uso", "Em manutenção", "Reservado", "Descartado"] },
+        "employeeId": { "type": "string" },
+        "employeeName": { "type": "string" },
+        "sector": { "type": "string", "enum": ["TI", "Atendimento", "Limpeza"] },
+        "notes": { "type": "string" }
+      },
+      "required": ["assetNumber", "serialNumber", "name", "category", "status", "sector"]
+    },
+    "Employee": {
+      "title": "Employee",
+      "description": "Anora Spaces staff / collaborators",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "cpf": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "role": { "type": "string" },
+        "department": { "type": "string", "enum": ["TI", "Atendimento", "Limpeza"] },
+        "admissionDate": { "type": "string", "format": "date" },
+        "status": { "type": "string", "enum": ["Ativo", "Afastado", "Rescindido"] }
+      },
+      "required": ["id", "name", "cpf", "email", "role", "department", "status"]
+    },
+    "Delivery": {
+      "title": "Delivery",
+      "description": "Record of equipment hands-off and active responsibility terms",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "employeeId": { "type": "string" },
+        "employeeName": { "type": "string" },
+        "employeeRole": { "type": "string" },
+        "employeeDepartment": { "type": "string" },
+        "equipmentName": { "type": "string" },
+        "assetNumber": { "type": "string" },
+        "serialNumber": { "type": "string" },
+        "deliveryDate": { "type": "string", "format": "date-time" },
+        "responsibleUser": { "type": "string" },
+        "observations": { "type": "string" },
+        "text": { "type": "string" },
+        "collaboratorSignature": { "type": "string" },
+        "tiSignature": { "type": "string" },
+        "status": { "type": "string", "enum": ["Emitido", "Pendente"] }
+      },
+      "required": ["id", "employeeId", "employeeName", "assetNumber", "deliveryDate", "status"]
+    },
+    "Return": {
+      "title": "Return",
+      "description": "Record of physical item return from collaborator",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "assetNumber": { "type": "string" },
+        "assetName": { "type": "string" },
+        "employeeName": { "type": "string" },
+        "returnDate": { "type": "string", "format": "date-time" },
+        "condition": { "type": "string", "enum": ["Perfeito estado", "Pequenos danos", "Necessita manutenção", "Inutilizado"] },
+        "observations": { "type": "string" },
+        "responsibleUser": { "type": "string" }
+      },
+      "required": ["id", "assetNumber", "returnDate", "condition"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Audit trail logging user events",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "userName": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "ip": { "type": "string" },
+        "action": { "type": "string" },
+        "category": { "type": "string", "enum": ["Entradas", "Saídas", "Edições", "Exclusões", "Entregas", "Devoluções"] },
+        "details": { "type": "string" }
+      },
+      "required": ["id", "userEmail", "timestamp", "action", "category"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "Profiles authorized to access the system"
+    },
+    "products/{productId}": {
+      "schema": "Product",
+      "description": "Stock products list"
+    },
+    "stock_movements/{movementId}": {
+      "schema": "StockMovement",
+      "description": "Ledge of stock changes"
+    },
+    "assets/{assetNumber}": {
+      "schema": "Asset",
+      "description": "Physical corporate asset tracking list"
+    },
+    "employees/{employeeId}": {
+      "schema": "Employee",
+      "description": "Anora Spaces corporate directory"
+    },
+    "deliveries/{deliveryId}": {
+      "schema": "Delivery",
+      "description": "Responsibility terms and handovers"
+    },
+    "returns/{returnId}": {
+      "schema": "Return",
+      "description": "Asset returns directory"
+    },
+    "audit_logs/{logId}": {
+      "schema": "AuditLog",
+      "description": "System-wide tracking logs"
+    }
+  }
+}

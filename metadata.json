@@ -1,0 +1,6 @@
+{
+  "name": "Gestão de TI Anora",
+  "description": "Sistema de Gestão de TI focado em controle de ativos corporativos, insumos, equipamentos, termos de responsabilidade e auditoria completa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
